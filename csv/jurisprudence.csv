@@ -1,0 +1,5 @@
+﻿id,reference,date,juridiction,matiere,titre,resume,motsCles,isPubliable
+jp-001,DEMO-2025-117,2025-11-05,Cour Suprême du Cameroun,COMMERCIALE,Inopposabilité d'une cession de créance non notifiée,Exemple fictif : une cession de créance non notifiée au débiteur cédé lui est inopposable.,cession;créance;notification,TRUE
+jp-002,DEMO-2026-134,2026-03-05,Cour d'Appel du Littoral,COMMERCIALE,Rupture abusive de concours,Exemple fictif : la rupture d'une ligne de crédit sans préavis engage la responsabilité du prêteur.,crédit;préavis,TRUE
+jp-003,DEMO-2026-151,2026-06-03,Cour d'Appel de Yaoundé,SOCIALE,Charge de la preuve du motif de licenciement,Exemple fictif : il appartient à l'employeur d'établir la réalité du motif invoqué.,licenciement;preuve,TRUE
+jp-004,DEMO-2026-168,2026-08-22,Cour Suprême du Cameroun,CIVILE,Régularité du commandement de saisie,Exemple fictif : l'omission d'une mention obligatoire entraîne la nullité du commandement.,saisie;nullité,TRUE

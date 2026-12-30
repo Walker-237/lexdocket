@@ -1,0 +1,4 @@
+﻿id,matricule,nom,prenom,poste,fonction,direction,telephone,email,dossiers,audiences,taux,isActive,datePriseFonction
+ag-001,LEX-1001,GIRARD,Samuel,Juriste senior,Juriste senior,JUR,+237 600 00 02 01,samuel.girard@example.com,12,18,82,TRUE,2025-11-25
+ag-002,LEX-1002,LAURENT,Camille,Juriste contentieux,Juriste contentieux,JUR,+237 600 00 02 02,camille.laurent@example.com,9,14,75,TRUE,2024-10-21
+ag-003,LEX-1003,BERNARD,Lucas,Juriste,Juriste,JUR,+237 600 00 02 03,lucas.bernard@example.com,6,9,68,TRUE,2023-09-17

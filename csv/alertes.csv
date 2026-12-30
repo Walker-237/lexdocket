@@ -1,0 +1,2 @@
+﻿id,typeAlerte,severity,title,dossier,dossierId,audienceId,message,desc,due,canaux,statut,nbTentatives
+1,RAPPEL_AUDIENCE,high,Audience demain : Meridian c/ Atlas Négoce,LEX-2026-00231,d-001,a-001,Plaidoiries au fond — Salle B12,Plaidoiries au fond — Salle B12,2026-12-31,EMAIL;NOTIFICATION_PUSH,EN_ATTENTE,0

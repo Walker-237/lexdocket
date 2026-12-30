@@ -1,0 +1,8 @@
+﻿id,utilisateurId,utilisateurLogin,action,entiteCible,idEntiteCible,timestamp,ipAdresse
+1,u-admin,admin,LOGIN,SESSION,sess-001,2026-12-24T08:12:00Z,192.0.2.11
+2,u-jur,jurist,CREATE,DOSSIER_JUDICIAIRE,d-011,2026-12-25T09:48:00Z,192.0.2.12
+3,u-jur,jurist,UPDATE,AUDIENCE,a-012,2026-12-26T11:20:00Z,192.0.2.13
+4,u-sup,supervisor,EXPORT,RAPPORT,provisions,2026-12-27T15:02:00Z,192.0.2.14
+5,u-sup,supervisor,UPDATE,HONORAIRE,h-005,2026-12-28T10:15:00Z,192.0.2.15
+6,u-admin,admin,UPDATE,UTILISATEUR,u-ext,2026-12-29T16:40:00Z,192.0.2.16
+7,u-admin,admin,LOGIN,SESSION,sess-002,2026-12-30T08:12:00Z,192.0.2.17

@@ -1,0 +1,6 @@
+﻿id,login,nomAffichage,email,role,isActive,sourceAuth,derniereConnexion
+u-admin,admin,Alex Morel,alex.morel@example.com,ADMIN,TRUE,LOCAL,2026-12-30T08:12:00Z
+u-sup,supervisor,Camille Laurent,camille.laurent@example.com,SUPERVISEUR,TRUE,AD,2026-12-29T17:40:00Z
+u-jur,jurist,Samuel Girard,samuel.girard@example.com,JURISTE,TRUE,AD,2026-12-29T09:05:00Z
+u-lect,reader,Nadia Petit,nadia.petit@example.com,LECTEUR,TRUE,AD,
+u-ext,counsel,Julien Mercier,julien.mercier@example.com,AVOCAT_EXTERNE,FALSE,LOCAL,

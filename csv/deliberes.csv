@@ -1,0 +1,7 @@
+﻿id,dossierId,audienceOrigineId,dateDelibere,statut,voiesRecours,recoursExerce,grosseLevee,dateDelibereEffectif,resultat,dispositif,decision,dateLimiteRecours,dateLeveeGrosse
+de-001,d-002,a-002,2027-01-03,EN_ATTENTE,APPEL;POURVOI_CASSATION,FALSE,FALSE,,,,,,
+de-002,d-004,,2026-11-15,RENDU,APPEL,FALSE,TRUE,2026-11-15,FAVORABLE,Demande rejetée. La société est confirmée dans ses droits.,Demande rejetée.,2026-12-15,2026-12-20
+de-003,d-009,a-008,2026-12-28,EN_ATTENTE,APPEL,FALSE,FALSE,,,,,,
+de-004,d-010,a-009,2027-01-08,EN_ATTENTE,POURVOI_CASSATION,FALSE,FALSE,,,,,,
+de-005,d-001,,2026-12-05,RENDU,APPEL,FALSE,FALSE,2026-12-05,PARTIEL,Exception d'incompétence rejetée.,Exception rejetée.,2027-01-04,
+de-006,d-012,,2026-06-13,RENDU,AUCUNE,FALSE,TRUE,2026-06-13,DEFAVORABLE,Pourvoi rejeté.,Pourvoi rejeté.,,2026-07-03

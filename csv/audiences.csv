@@ -1,0 +1,13 @@
+﻿id,dossierId,date,heure,typeAudience,statut,objet,juridiction,agent,rappelEnvoye,numeroRole,salleAudience,issueAudience,compteRendu,dateRenvoi
+a-001,d-001,2026-12-31,09:00,PLAIDOIRIE,PLANIFIEE,Plaidoiries au fond,Tribunal de Commerce de Douala,Samuel GIRARD,FALSE,R-2026-1037,Salle B12,,,
+a-002,d-002,2026-12-10,10:30,FOND,EN_ATTENTE_DELIBERE,Saisie immobilière — clôture des débats,TPI de Yaoundé Centre Administratif,Camille LAURENT,TRUE,R-2026-1074,,MIS_EN_DELIBERE,,
+a-003,d-003,2027-01-02,14:00,MISE_EN_ETAT,PLANIFIEE,Communication des pièces,TPI de Yaoundé Centre Administratif,Samuel GIRARD,FALSE,R-2027-1111,,,,
+a-004,d-005,2027-01-06,09:30,FOND,PLANIFIEE,Compte débiteur — première audience,Tribunal de Commerce de Douala,Samuel GIRARD,FALSE,R-2027-1148,,,,
+a-005,d-006,2027-01-11,11:00,AUTRE,PLANIFIEE,Audition des témoins,TPI de Yaoundé Centre Administratif,Lucas BERNARD,FALSE,R-2027-1185,Salle 3,,,
+a-006,d-007,2027-01-17,08:30,PLAIDOIRIE,PLANIFIEE,Plaidoiries sur la responsabilité,Cour d'Appel du Littoral,Camille LAURENT,FALSE,R-2027-1222,,,,
+a-007,d-008,2027-01-25,10:00,CONCILIATION,PLANIFIEE,Tentative de conciliation,Tribunal de Commerce de Douala,Lucas BERNARD,FALSE,R-2027-1259,,,,
+a-008,d-009,2026-11-30,09:00,FOND,EN_ATTENTE_DELIBERE,Débats au fond,Conseil de Prud'hommes de Yaoundé,Camille LAURENT,TRUE,R-2026-1296,,MIS_EN_DELIBERE,,
+a-009,d-010,2026-12-15,15:00,PLAIDOIRIE,EN_ATTENTE_DELIBERE,Plaidoiries en appel,Cour d'Appel de Yaoundé,Samuel GIRARD,TRUE,R-2026-1333,,MIS_EN_DELIBERE,,
+a-010,d-011,2027-02-01,09:00,REFERE,PLANIFIEE,Référé — mainlevée de saisie,TPI de Yaoundé Centre Administratif,Lucas BERNARD,FALSE,R-2027-1370,,,,
+a-011,d-001,2026-11-25,09:00,MISE_EN_ETAT,TENUE,Échange des conclusions,Tribunal de Commerce de Douala,Samuel GIRARD,TRUE,R-2026-1407,,RENVOYE,Renvoi pour plaidoiries.,
+a-012,d-007,2026-12-22,08:30,MISE_EN_ETAT,REPORTEE,Dépôt du mémoire,Cour d'Appel du Littoral,Camille LAURENT,TRUE,R-2026-1444,,,,2027-01-17

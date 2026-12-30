@@ -1,0 +1,5 @@
+﻿id,nom,prenom,cabinet,ville,specialites,dossiersActifs,seuilDossiersMax,taux,honoraires,numeroBarreau,barreau,telephone,email,isActive,dateDebutCollaboration
+av-001,MERCIER,Julien,Cabinet Mercier & Associés,Douala,DROIT_BANCAIRE;COMMERCIAL,8,25,78,42000000,DEMO-0001,Cameroun,+237 600 00 01 01,julien.mercier@example.com,TRUE,2025-12-30
+av-002,DELMAS,Sophie,SCP Delmas,Yaoundé,SOCIAL;PRUD_HOMMES,6,20,71,19500000,DEMO-0002,Cameroun,+237 600 00 01 02,sophie.delmas@example.com,TRUE,2024-12-30
+av-003,AUBERT,Marc,Aubert Conseil,Douala,CIVIL;IMMOBILIER,17,15,64,27300000,DEMO-0003,Cameroun,+237 600 00 01 03,marc.aubert@example.com,TRUE,2023-12-31
+av-004,ROCHE,Inès,Roche Legal,Yaoundé,PENAL,4,18,83,11750000,DEMO-0004,Cameroun,+237 600 00 01 04,inès.roche@example.com,TRUE,2022-12-31

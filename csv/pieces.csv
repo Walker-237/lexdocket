@@ -1,0 +1,11 @@
+﻿dossierId,id,libelle,typeDocument,fichierNom,tailleOctets,estConfidentiel
+d-001,d-001-p1,Mise en demeure,CORRESPONDANCE,d-001-piece-1.pdf,240000,FALSE
+d-001,d-001-p2,Assignation,ASSIGNATION,d-001-piece-2.pdf,557000,FALSE
+d-001,d-001-p3,Conclusions en demande,CONCLUSIONS,d-001-piece-3.pdf,874000,TRUE
+d-002,d-002-p1,Commandement de payer,ACTE_HUISSIER,d-002-piece-1.pdf,240000,FALSE
+d-003,d-003-p1,Requête introductive,REQUETE,d-003-piece-1.pdf,240000,FALSE
+d-004,d-004-p1,Jugement,JUGEMENT,d-004-piece-1.pdf,240000,FALSE
+d-006,d-006-p1,Plainte avec constitution de partie civile,REQUETE,d-006-piece-1.pdf,240000,FALSE
+d-007,d-007-p1,Convention de crédit,AUTRE,d-007-piece-1.pdf,240000,FALSE
+d-007,d-007-p2,Mémoire en réponse,CONCLUSIONS,d-007-piece-2.pdf,557000,FALSE
+d-010,d-010-p1,Acte de garantie,AUTRE,d-010-piece-1.pdf,240000,FALSE

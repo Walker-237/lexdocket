@@ -1,0 +1,7 @@
+﻿id,libelle,typeJuridiction,niveau,ville,pays,isActive
+jur-tpi-yde,TPI de Yaoundé Centre Administratif,TRIBUNAL_PREMIERE_INSTANCE,PREMIER_DEGRE,Yaoundé,CM,TRUE
+jur-tc-dla,Tribunal de Commerce de Douala,TRIBUNAL_COMMERCE,PREMIER_DEGRE,Douala,CM,TRUE
+jur-ca-yde,Cour d'Appel de Yaoundé,COUR_APPEL,APPEL,Yaoundé,CM,TRUE
+jur-ca-dla,Cour d'Appel du Littoral,COUR_APPEL,APPEL,Douala,CM,TRUE
+jur-cs-yde,Cour Suprême du Cameroun,COUR_SUPREME,CASSATION,Yaoundé,CM,TRUE
+jur-cph-yde,Conseil de Prud'hommes de Yaoundé,CONSEIL_PRUD_HOMMES,PREMIER_DEGRE,Yaoundé,CM,TRUE
