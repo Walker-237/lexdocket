@@ -1,3 +1,4 @@
+import { FileSpreadsheet, FileText, Trash2, Upload } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -70,16 +71,16 @@ export function DossiersList() {
                   onClick={() => exportPdf(
                     { titre: 'Dossiers judiciaires', sousTitre: `${liste.length} dossier(s)` },
                     exportDossiers(liste),
-                  )}>📄 PDF</button>
+                  )}><FileText size={15} /> PDF</button>
           <button type="button" className="btn btn-ghost btn-sm"
                   onClick={() => exportExcel(
                     { titre: 'Dossiers judiciaires', sousTitre: `${liste.length} dossier(s)` },
                     exportDossiers(liste),
-                  )}>📊 Excel</button>
+                  )}><FileSpreadsheet size={15} /> Excel</button>
           {can('creerDossier') && (
             <>
               <button type="button" className="btn btn-ghost btn-sm"
-                      onClick={() => setImporting(true)}>📥 Importer</button>
+                      onClick={() => setImporting(true)}><Upload size={15} /> Importer</button>
               <Link to="/dossiers/nouveau" className="btn btn-primary">+ Nouveau dossier</Link>
             </>
           )}
@@ -165,8 +166,8 @@ export function DossiersList() {
                   <td className="muted">{formatDate(d.prochaineEcheance)}</td>
                   {canDelete && (
                     <td className="text-right">
-                      <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                              onClick={() => setDeleting(d)}>Supprimer</button>
+                      <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                              onClick={() => setDeleting(d)}><Trash2 size={15} /></button>
                     </td>
                   )}
                 </tr>

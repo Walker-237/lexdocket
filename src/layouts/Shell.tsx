@@ -2,8 +2,13 @@
  * Shell — topbar + sidebar + zone de contenu (router-outlet).
  * Porté depuis Audience/src/app/app.component.html.
  */
-import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useNavigate } from 'react-router-dom';
+import { Fragment, useState } from 'react';
+import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import {
+  Banknote, Bell, BookOpen, CalendarDays, ChartColumn, ChevronDown, FolderOpen, Gavel, Landmark, LayoutDashboard,
+  LogOut, Menu, ScrollText, ShieldCheck, UserCog, UserRound, Users, type LucideIcon,
+} from 'lucide-react';
+import { useTableLabels } from '../lib/useTableLabels';
 import { useAuth } from '../auth';
 import { useStore } from '../data/store';
 import { LBL_ROLE } from '../labels';
@@ -11,57 +16,39 @@ import { Logo } from '../components/Logo';
 import { GlobalSearch } from '../components/GlobalSearch';
 import { NotificationBell } from '../components/NotificationBell';
 
-const SIDEBAR_LS_KEY = 'lex_sidebar_collapsed';
-function loadSidebarCollapsed(): boolean {
-  if (typeof localStorage === 'undefined') return false;
-  return localStorage.getItem(SIDEBAR_LS_KEY) === '1';
-}
-
 interface NavEntry {
   to: string;
   label: string;
+  Icon: LucideIcon;
+  group: string;
   show?: (perms: ReturnType<typeof useAuth>['permissions']) => boolean;
 }
 
 const NAV: NavEntry[] = [
-  { to: '/dashboard', label: 'Tableau de bord' },
-  { to: '/dossiers', label: 'Dossiers' },
-  { to: '/audiences', label: 'Audiences' },
-  { to: '/deliberes', label: 'Délibérés' },
-  { to: '/intervenants', label: 'Intervenants' },
-  { to: '/honoraires', label: 'Honoraires', show: (p) => p.gererHonoraires },
-  { to: '/juridictions', label: 'Juridictions' },
-  { to: '/alertes', label: 'Alertes', show: (p) => p.configurerAlertes || p.consulterDossier },
-  { to: '/rapports', label: 'Rapports & analyses', show: (p) => p.accesRapports },
-  { to: '/jurisprudence', label: 'Jurisprudence' },
-  { to: '/utilisateurs', label: 'Utilisateurs', show: (p) => p.gererUtilisateurs },
-  { to: '/roles', label: 'Rôles & permissions', show: (p) => p.gererUtilisateurs },
-  { to: '/audit', label: "Journal d'audit", show: (p) => p.accesLogsAudit },
+  { to: '/dashboard', label: 'Tableau de bord', Icon: LayoutDashboard, group: 'Pilotage' },
+  { to: '/alertes', label: 'Alertes', Icon: Bell, group: 'Pilotage', show: (p) => p.configurerAlertes || p.consulterDossier },
+  { to: '/rapports', label: 'Rapports & analyses', Icon: ChartColumn, group: 'Pilotage', show: (p) => p.accesRapports },
+  { to: '/dossiers', label: 'Dossiers', Icon: FolderOpen, group: 'Contentieux' },
+  { to: '/audiences', label: 'Audiences', Icon: CalendarDays, group: 'Contentieux' },
+  { to: '/deliberes', label: 'Délibérés', Icon: Gavel, group: 'Contentieux' },
+  { to: '/honoraires', label: 'Honoraires', Icon: Banknote, group: 'Contentieux', show: (p) => p.gererHonoraires },
+  { to: '/intervenants', label: 'Intervenants', Icon: Users, group: 'Référentiels' },
+  { to: '/juridictions', label: 'Juridictions', Icon: Landmark, group: 'Référentiels' },
+  { to: '/jurisprudence', label: 'Jurisprudence', Icon: BookOpen, group: 'Référentiels' },
+  { to: '/utilisateurs', label: 'Utilisateurs', Icon: UserCog, group: 'Administration', show: (p) => p.gererUtilisateurs },
+  { to: '/roles', label: 'Rôles & permissions', Icon: ShieldCheck, group: 'Administration', show: (p) => p.gererUtilisateurs },
+  { to: '/audit', label: "Journal d'audit", Icon: ScrollText, group: 'Administration', show: (p) => p.accesLogsAudit },
 ];
 
 export function Shell() {
   const { user, permissions, initials, logout } = useAuth();
   const { unreadAlertesCount } = useStore();
   const navigate = useNavigate();
+  useTableLabels();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
-  /**
-   * Sidebar cachée sur desktop (>900px) — persistée localStorage.
-   * Sur mobile (≤900px), la sidebar bascule en mode drawer (`mobileNavOpen`)
-   * indépendamment de cet état.
-   */
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(loadSidebarCollapsed);
-  useEffect(() => {
-    try { localStorage.setItem(SIDEBAR_LS_KEY, sidebarCollapsed ? '1' : '0'); }
-    catch { /* ignore */ }
-  }, [sidebarCollapsed]);
-
-  /** Le bouton menu-toggle a deux comportements selon la largeur d'écran. */
-  const onToggleMenu = () => {
-    const isMobile = typeof window !== 'undefined' && window.matchMedia('(max-width: 900px)').matches;
-    if (isMobile) setMobileNavOpen((v) => !v);
-    else          setSidebarCollapsed((v) => !v);
-  };
+  const [moreOpen, setMoreOpen] = useState(false);
+  const { pathname } = useLocation();
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
     isActive ? 'active' : '';
@@ -75,132 +62,115 @@ export function Shell() {
   };
 
   const entries = NAV.filter((n) => !n.show || n.show(permissions));
+  const PRIMARY = ['/dashboard', '/dossiers', '/audiences', '/deliberes', '/honoraires', '/rapports'];
+  const primary = PRIMARY.flatMap((to) => entries.filter((n) => n.to === to));
+  const secondary = entries.filter((n) => !PRIMARY.includes(n.to));
+  const TABS = ['/dashboard', '/dossiers', '/audiences', '/alertes'];
+  const tabs = TABS.flatMap((to) => entries.filter((n) => n.to === to));
 
   return (
-    <>
+    <div className="app">
       <header className="topbar">
-        <button
-          type="button"
-          className="menu-toggle"
-          onClick={onToggleMenu}
-          aria-label={sidebarCollapsed ? 'Afficher le menu latéral' : 'Cacher le menu latéral'}
-          aria-expanded={mobileNavOpen || !sidebarCollapsed}
-          title={sidebarCollapsed ? 'Afficher le menu latéral' : 'Cacher le menu latéral'}
-        >
-          ☰
-        </button>
-
-        <div className="brand">
-          <div className="brand-mark">
-            <Logo />
-          </div>
-          <div className="brand-text">
-            <div className="brand-title">LexDocket</div>
-            <div className="brand-sub">Suivi des audiences &amp; délibérés</div>
-          </div>
-        </div>
-
-        <GlobalSearch />
-
-        <div className="topbar-right">
-          <NotificationBell />
-          <div
-            className="user-chip"
-            onClick={() => setUserMenuOpen((v) => !v)}
-            style={{ cursor: 'pointer', position: 'relative' }}
-          >
-            <div className="avatar">{initials}</div>
-            <div className="user-meta">
-              <div className="user-name">{user.nomAffichage}</div>
-              <div className="user-role">{LBL_ROLE[user.role]}</div>
-            </div>
-
-            {userMenuOpen && (
-              <div
-                onClick={(e) => e.stopPropagation()}
-                style={{
-                  position: 'absolute', top: '100%', right: 0, marginTop: 8,
-                  background: '#fff', border: '1px solid var(--gray-200)',
-                  borderRadius: 10, padding: 12, minWidth: 240,
-                  boxShadow: '0 8px 24px rgba(0,0,0,0.08)', zIndex: 10,
-                }}
-              >
-                <div style={{ padding: '4px 2px 8px' }}>
-                  <div className="fw-700" style={{ fontSize: 13 }}>{user.nomAffichage}</div>
-                  <div className="muted" style={{ fontSize: 11 }}>{user.email}</div>
-                  <span className="pill" style={{ fontSize: 10, marginTop: 4, display: 'inline-block' }}>
-                    {LBL_ROLE[user.role]}
-                  </span>
-                </div>
-                <hr style={{ border: 'none', borderTop: '1px solid var(--gray-200)', margin: '8px 0' }} />
-                <NavLink
-                  to="/profil"
-                  className="btn btn-ghost btn-sm"
-                  style={{ width: '100%', justifyContent: 'center', marginBottom: 6 }}
-                  onClick={() => setUserMenuOpen(false)}
-                >
-                  Mon profil
-                </NavLink>
-                <button
-                  type="button"
-                  className="btn btn-ghost btn-sm"
-                  style={{ width: '100%', justifyContent: 'center' }}
-                  onClick={onSignOut}
-                >
-                  Se déconnecter
-                </button>
-              </div>
-            )}
-          </div>
-          <button
-            type="button"
-            className="btn btn-ghost btn-sm"
-            onClick={onSignOut}
-            title="Se déconnecter"
-            aria-label="Se déconnecter"
-          >
-            <span aria-hidden>⎋</span>
-            <span className="logout-label">Se déconnecter</span>
+        <div className="topbar-inner">
+          <button type="button" className="menu-toggle" onClick={() => setMobileNavOpen(true)} aria-label="Ouvrir le menu">
+            <Menu size={19} />
           </button>
+          <NavLink to="/dashboard" className="brand">
+            <span className="brand-mark"><Logo /></span>
+            <span className="brand-title">LexDocket</span>
+          </NavLink>
+
+          <nav className="pillnav">
+            {primary.map((n) => (
+              <NavLink key={n.to} to={n.to} className={navLinkClass}>
+                {n.to === '/dashboard' ? 'Accueil' : n.to === '/rapports' ? 'Rapports' : n.label}
+              </NavLink>
+            ))}
+            <div className="more">
+              <button type="button" aria-expanded={moreOpen} onClick={() => setMoreOpen((v) => !v)}
+                className={secondary.some((n) => pathname.startsWith(n.to)) ? 'active' : ''}>
+                Plus <ChevronDown size={14} />
+              </button>
+              {moreOpen && (
+                <div className="dropdown">
+                  {secondary.map((n) => (
+                    <NavLink key={n.to} to={n.to} className={navLinkClass} onClick={() => setMoreOpen(false)}>
+                      <n.Icon size={16} /> {n.label}
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
+          </nav>
+
+          <div className="topbar-right">
+            <GlobalSearch />
+            <NotificationBell />
+            <div className="user-menu">
+              <button type="button" className="user-chip" onClick={() => setUserMenuOpen((v) => !v)}
+                aria-expanded={userMenuOpen} aria-label="Menu du compte">
+                <span className="avatar">{initials}</span>
+              </button>
+              {userMenuOpen && (
+                <div className="dropdown">
+                  <div className="who">
+                    <div className="fw-700">{user.nomAffichage}</div>
+                    <div className="muted" style={{ fontSize: 12 }}>{user.email}</div>
+                    <div className="muted" style={{ fontSize: 12 }}>{LBL_ROLE[user.role]}</div>
+                  </div>
+                  <NavLink to="/profil" onClick={() => setUserMenuOpen(false)}>
+                    <UserRound size={15} /> Mon profil
+                  </NavLink>
+                  <button type="button" onClick={onSignOut}>
+                    <LogOut size={15} /> Se déconnecter
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       </header>
 
-      <div className={`layout${sidebarCollapsed ? ' sidebar-collapsed' : ''}`}>
-        <aside className={`sidebar${mobileNavOpen ? ' open' : ''}`}>
-          <nav>
-            {entries.map((n) => (
-              <NavLink key={n.to} to={n.to} className={navLinkClass} onClick={closeNav}>
+      <main className="content">
+        <div className="view-container">
+          <Outlet />
+        </div>
+      </main>
+
+      <aside className={`sidebar${mobileNavOpen ? ' open' : ''}`}>
+        <div className="brand">
+          <span className="brand-mark"><Logo /></span>
+          <span className="brand-title">LexDocket</span>
+        </div>
+        <nav>
+          {entries.map((n, i) => (
+            <Fragment key={n.to}>
+              {n.group !== entries[i - 1]?.group && <div className="nav-group">{n.group}</div>}
+              <NavLink to={n.to} className={navLinkClass} onClick={closeNav}>
+                <n.Icon size={17} />
                 {n.label}
                 {n.to === '/alertes' && unreadAlertesCount > 0 && (
-                  <span
-                    style={{
-                      marginLeft: 'auto', background: 'var(--red)', color: '#fff',
-                      padding: '2px 6px', borderRadius: 8, fontSize: 10,
-                    }}
-                  >
-                    {unreadAlertesCount}
-                  </span>
+                  <span className="nav-badge">{unreadAlertesCount}</span>
                 )}
               </NavLink>
-            ))}
-          </nav>
-          <div className="sidebar-footer">
-            <div className="env-tag">v1.0 · Démo · {LBL_ROLE[user.role]}</div>
-          </div>
-        </aside>
+            </Fragment>
+          ))}
+        </nav>
+      </aside>
+      <div className={`nav-overlay${mobileNavOpen ? ' open' : ''}`} onClick={closeNav} aria-hidden />
 
-        <main className="content">
-          <div className="view-container">
-            <Outlet />
-          </div>
-        </main>
-      </div>
-
-      <div
-        className={`nav-overlay${mobileNavOpen ? ' open' : ''}`}
-        onClick={closeNav}
-        aria-hidden
-      />
-    </>
+      <nav className="tabbar">
+        {tabs.map((n) => (
+          <NavLink key={n.to} to={n.to} className={navLinkClass}>
+            <n.Icon size={19} />
+            {n.to === '/dashboard' ? 'Accueil' : n.label}
+          </NavLink>
+        ))}
+        <button type="button" className="menu-toggle-tab" onClick={() => setMobileNavOpen(true)}>
+          <Menu size={19} />
+          Menu
+        </button>
+      </nav>
+    </div>
   );
 }

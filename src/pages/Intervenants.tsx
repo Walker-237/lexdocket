@@ -1,3 +1,4 @@
+import { Pencil, Trash2, Upload } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useStore } from '../data/store';
 import { useAuth } from '../auth';
@@ -324,7 +325,7 @@ export function Intervenants() {
         {canManage && (
           <div className="row" style={{ gap: 8 }}>
             <button type="button" className="btn btn-ghost btn-sm"
-                    onClick={() => setImporting(true)}>📥 Importer</button>
+                    onClick={() => setImporting(true)}><Upload size={15} /> Importer</button>
             <button className="btn btn-primary"
                     onClick={() => tab === 'avocats' ? setCreatingAv(true) : setCreatingAg(true)}>
               + {tab === 'avocats' ? 'Nouvel avocat' : 'Nouvel agent'}
@@ -424,9 +425,9 @@ export function Intervenants() {
                     <td>{a.isActive ? <span className="pill green">Actif</span> : <span className="pill gray">Inactif</span>}</td>
                     {canManage && (
                       <td className="text-right">
-                        <button className="btn btn-ghost btn-sm" onClick={() => setEditingAv(a)}>Éditer</button>
-                        <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                                onClick={() => setDeletingAv(a)}>Supprimer</button>
+                        <button type="button" className="icon-btn" title="Éditer" aria-label="Éditer" onClick={() => setEditingAv(a)}><Pencil size={15} /></button>
+                        <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                                onClick={() => setDeletingAv(a)}><Trash2 size={15} /></button>
                       </td>
                     )}
                   </tr>
@@ -485,9 +486,9 @@ export function Intervenants() {
                     <td>{a.isActive ? <span className="pill green">Actif</span> : <span className="pill gray">Inactif</span>}</td>
                     {canManage && (
                       <td className="text-right">
-                        <button className="btn btn-ghost btn-sm" onClick={() => setEditingAg(a)}>Éditer</button>
-                        <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                                onClick={() => setDeletingAg(a)}>Supprimer</button>
+                        <button type="button" className="icon-btn" title="Éditer" aria-label="Éditer" onClick={() => setEditingAg(a)}><Pencil size={15} /></button>
+                        <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                                onClick={() => setDeletingAg(a)}><Trash2 size={15} /></button>
                       </td>
                     )}
                   </tr>

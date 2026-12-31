@@ -1,7 +1,9 @@
 import { useState, type FormEvent } from 'react';
+import { BellRing, CalendarDays, ChartColumn, ShieldCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth';
 import { Logo } from '../components/Logo';
+import loginArt from '../assets/images/login.webp';
 
 /**
  * Écran de connexion — **dev local uniquement**. En production (player Power Apps),
@@ -31,55 +33,51 @@ export function Login() {
   };
 
   return (
-    <div className="login-shell">
-      <form className="login-card" onSubmit={onSubmit}>
-        <div className="login-brand" style={{ justifyContent: 'center', marginBottom: 22 }}>
-          <div className="brand-mark" style={{ height: 32 }}><Logo /></div>
-          <div>
-            <div className="login-title">LexDocket</div>
-            <div className="login-sub">Suivi des audiences &amp; délibérés · Meridian</div>
+    <div className="login-split">
+      <aside className="login-aside">
+        <div className="row">
+          <div className="brand-mark"><Logo /></div>
+          <div className="brand-title">LexDocket</div>
+        </div>
+        <div>
+          <h1>Ne manquez plus aucune audience ni aucun délai de recours.</h1>
+          <ul>
+            <li><CalendarDays size={18} /> Suivi des dossiers, audiences et délibérés</li>
+            <li><BellRing size={18} /> Alertes automatiques sur les échéances</li>
+            <li><ChartColumn size={18} /> Rapports exportables en PDF et Excel</li>
+            <li><ShieldCheck size={18} /> Accès par rôle et journal d'audit</li>
+          </ul>
+        </div>
+        <img className="login-art" src={loginArt} alt="" />
+        <div className="brand-sub">Application de démonstration · données fictives</div>
+      </aside>
+
+      <main className="login-main">
+        <form className="login-form" onSubmit={onSubmit}>
+          <div className="login-title">Connexion</div>
+          <div className="login-sub">Accédez à votre espace juridique.</div>
+
+          <div className="field mb-12">
+            <label htmlFor="identifier">Identifiant ou e-mail</label>
+            <input id="identifier" type="text" autoComplete="username" required
+              value={identifier} onChange={(e) => setIdentifier(e.target.value)} />
           </div>
-        </div>
-
-        <div className="field mb-12">
-          <label htmlFor="identifier">Identifiant ou e-mail</label>
-          <input
-            id="identifier"
-            type="text"
-            autoComplete="username"
-            value={identifier}
-            onChange={(e) => setIdentifier(e.target.value)}
-            required
-          />
-        </div>
-
-        <div className="field mb-12">
-          <label htmlFor="password">Mot de passe</label>
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            required
-          />
-        </div>
-
-        {error && (
-          <div className="pill red mb-12" style={{ display: 'block', padding: '8px 12px' }}>
-            {error}
+          <div className="field mb-20">
+            <label htmlFor="password">Mot de passe</label>
+            <input id="password" type="password" autoComplete="current-password" required
+              value={password} onChange={(e) => setPassword(e.target.value)} />
           </div>
-        )}
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={submitting}>
-          {submitting ? 'Connexion…' : 'Se connecter'}
-        </button>
+          {error && <div className="pill red mb-12">{error}</div>}
 
-        <div className="muted mt-16" style={{ fontSize: 11, textAlign: 'center' }}>
-          Mode dev local — comptes : <code>admin</code>, <code>supervisor</code>, <code>jurist</code>, <code>reader</code>.
-          <br />En production, connexion via votre compte Microsoft.
-        </div>
-      </form>
+          <button type="submit" className="btn btn-primary" disabled={submitting}>
+            {submitting ? 'Connexion…' : 'Se connecter'}
+          </button>
+          <div className="hint mt-16 text-center">
+            Comptes de démo : <code>admin</code> <code>supervisor</code> <code>jurist</code> <code>reader</code>
+          </div>
+        </form>
+      </main>
     </div>
   );
 }

@@ -1,5 +1,7 @@
 # LexDocket — legal case management
 
+![LexDocket on laptop and phone](docs/cover.jpg)
+
 LexDocket is a case-management app for a company's legal department. It tracks court cases, hearings and rulings, the lawyers and in-house jurists in charge, and lawyers' fees. It raises alerts before hearings and appeal deadlines, and produces management reports. The interface is in French.
 
 It is a **Power Apps Code App**: a React single-page app that can run inside Microsoft Power Platform with SharePoint or Dataverse data, or on its own with built-in demo data. There is no custom backend server.
@@ -23,7 +25,7 @@ It is a **Power Apps Code App**: a React single-page app that can run inside Mic
 
 ## Tech stack
 
-React 19 · TypeScript · Vite · React Router 7 · Microsoft Power Apps SDK · jsPDF · SheetJS · ExcelJS · ESLint
+React 19 · TypeScript · Vite · React Router 7 · Microsoft Power Apps SDK · Lucide icons · jsPDF · SheetJS · ExcelJS · ESLint
 
 ## Architecture
 

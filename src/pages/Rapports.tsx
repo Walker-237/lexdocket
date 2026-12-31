@@ -10,6 +10,7 @@
  * Les rapports génèrent des `ExportSection[]` côté navigateur (aucune
  * dépendance serveur) ; le déclencheur est journalisé dans l'audit local.
  */
+import { AlarmClock, Banknote, BookOpen, ClipboardCheck, FileSpreadsheet, FileText, Landmark, Users } from 'lucide-react';
 import { useMemo, useState, type ReactNode } from 'react';
 import { useStore } from '../data/store';
 import { useAuth } from '../auth';
@@ -34,7 +35,7 @@ import {
 
 interface RapportConfig {
   id: string;
-  icon: string;
+  icon: ReactNode;
   titre: string;
   sousTitre: string;
   description: string;
@@ -172,7 +173,7 @@ export function Rapports() {
   const [busy, setBusy] = useState<string | null>(null);
   const rapports: RapportConfig[] = [
     {
-      id: 'provisions', icon: '💰',
+      id: 'provisions', icon: <Banknote size={17} />,
       titre: 'Provisions sur litiges', sousTitre: 'Évaluation fiable des provisions',
       description:
         'Estime la provision recommandée pour chaque dossier actif, agrégée par niveau de risque, ' +
@@ -185,7 +186,7 @@ export function Rapports() {
       build: () => rapportProvisionsLitiges(dossiersF),
     },
     {
-      id: 'recours', icon: '⏰',
+      id: 'recours', icon: <AlarmClock size={17} />,
       titre: 'Délais de recours', sousTitre: 'Élimination des délais manqués',
       description:
         'Calcule la date limite de recours pour chaque délibéré (selon matière et voie), ' +
@@ -198,7 +199,7 @@ export function Rapports() {
       build: () => rapportDelaisRecours(deliberesF, dossiersF),
     },
     {
-      id: 'completude', icon: '📋',
+      id: 'completude', icon: <ClipboardCheck size={17} />,
       titre: 'Complétude & traçabilité', sousTitre: 'Score documentaire par dossier',
       description:
         'Score pondéré sur 8 critères (pièces, parties, juridiction, avocat, agent, résumé) — ' +
@@ -211,7 +212,7 @@ export function Rapports() {
       build: () => rapportCompletudeTracabilite(dossiersF, audiencesF, deliberesF),
     },
     {
-      id: 'doublons-charge', icon: '👥',
+      id: 'doublons-charge', icon: <Users size={17} />,
       titre: 'Doublons & charge avocats', sousTitre: 'Pilotage de la charge cabinet',
       description:
         'Détecte les dossiers candidats doublons (intitulés identiques) et tableau de charge ' +
@@ -219,12 +220,12 @@ export function Rapports() {
       bullets: [
         'Section A : groupes de doublons potentiels',
         'Section B : taux de saturation par cabinet',
-        'Code couleur : 🔴 saturé / 🟠 tendu / 🟢 OK',
+        'Code couleur : saturé / tendu / OK',
       ],
       build: () => rapportDoublonsChargeAvocats(dossiersF, audiencesF, avocats),
     },
     {
-      id: 'immobilisation', icon: '🏦',
+      id: 'immobilisation', icon: <Landmark size={17} />,
       titre: 'Taux d\'immobilisation', sousTitre: 'Conformité réglementaire',
       description:
         'Confronte le total des provisions au montant total engagé. Affiche le ratio agrégé et ' +
@@ -237,7 +238,7 @@ export function Rapports() {
       build: () => rapportTauxImmobilisation(dossiersF, seuilImmobilisation / 100),
     },
     {
-      id: 'jurisprudence', icon: '📚',
+      id: 'jurisprudence', icon: <BookOpen size={17} />,
       titre: 'Jurisprudence interne annotée', sousTitre: 'Construction du référentiel doctrinal',
       description:
         'Restitue l\'intégralité des décisions référencées avec leurs annotations, mots-clés et ' +
@@ -588,9 +589,9 @@ function RapportCard({
         {cfg.bullets.map((b, i) => <li key={i}>{b}</li>)}
       </ul>
       <div className="row mt-16" style={{ gap: 8, justifyContent: 'flex-end' }}>
-        <BusyButton label="Export PDF" icon="📄" busy={busy === 'pdf'}
+        <BusyButton label="Export PDF" icon={<FileText size={15} />} busy={busy === 'pdf'}
                     onClick={() => onExport(cfg, 'pdf')} />
-        <BusyButton label="Export Excel" icon="📊" busy={busy === 'xlsx'}
+        <BusyButton label="Export Excel" icon={<FileSpreadsheet size={15} />} busy={busy === 'xlsx'}
                     onClick={() => onExport(cfg, 'xlsx')} primary />
       </div>
     </div>

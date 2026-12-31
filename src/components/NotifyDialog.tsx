@@ -5,6 +5,7 @@
  * Convention : le 1er groupe (« Agent référent », « Avocat mandaté ») est
  * **pré-coché** car il s'agit des contacts directement liés au dossier.
  */
+import { Mail } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Modal } from './Modal';
 import {
@@ -180,7 +181,7 @@ export function NotifyDialog({
           <button type="button" className="btn btn-ghost" onClick={onClose}>Annuler</button>
           <button type="button" className="btn btn-primary"
                   disabled={!canSend} onClick={send}>
-            📧 Ouvrir dans le client mail
+            <Mail size={14} /> Ouvrir dans le client mail
           </button>
         </div>
       </div>

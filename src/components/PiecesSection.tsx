@@ -9,6 +9,7 @@
  * embarquées ont besoin d'une clé étrangère). Pour les créations multi-étapes,
  * passer `disabled={true}` avec une légende explicative.
  */
+import { Paperclip, X } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { LBL_TYPE_DOCUMENT, tailleHumaine } from '../labels';
 import {
@@ -95,7 +96,7 @@ export function PieceForm({ onSubmit, onCancel, submitting }: PieceFormProps) {
         <div className="row" style={{ gap: 10 }}>
           <button type="button" className="btn btn-ghost"
                   onClick={() => fileInputRef.current?.click()}>
-            📎 {uploaded ? 'Changer de fichier' : 'Choisir un fichier'}
+            <Paperclip size={15} /> {uploaded ? 'Changer de fichier' : 'Choisir un fichier'}
           </button>
           {uploaded && (
             <div className="muted" style={{ fontSize: 12 }}>
@@ -244,7 +245,7 @@ export function PiecesSection({
                     {canEdit && !disabled && (
                       <button type="button" className="btn btn-ghost btn-sm"
                               style={{ color: 'var(--red)' }}
-                              onClick={() => setDeleting(p)}>✕</button>
+                              onClick={() => setDeleting(p)}><X size={14} /></button>
                     )}
                   </td>
                 </tr>

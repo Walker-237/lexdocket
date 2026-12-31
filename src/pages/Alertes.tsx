@@ -1,3 +1,5 @@
+import { AlarmClock, Banknote, Bell, Check, FolderOpen, Hourglass, Mail, Moon, Scale, Settings, UserRound, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -13,15 +15,15 @@ const SEVERITY_PILL: Record<Severity, string> = {
   high: 'red', medium: 'orange', low: 'gray',
 };
 
-const ICON_BY_TYPE: Record<TypeAlerte, string> = {
-  RAPPEL_AUDIENCE: '⚖',
-  DELAI_RECOURS: '⏳',
-  DOSSIER_INCOMPLET: '📂',
-  FRAIS_A_PAYER: '💶',
-  DELIBERE_ATTENDU: '⏰',
-  CHARGE_AVOCAT: '👤',
-  INACTIVITE_DOSSIER: '🌙',
-  AUTRE: '🔔',
+const ICON_BY_TYPE: Record<TypeAlerte, ReactNode> = {
+  RAPPEL_AUDIENCE: <Scale size={17} />,
+  DELAI_RECOURS: <Hourglass size={17} />,
+  DOSSIER_INCOMPLET: <FolderOpen size={17} />,
+  FRAIS_A_PAYER: <Banknote size={17} />,
+  DELIBERE_ATTENDU: <AlarmClock size={17} />,
+  CHARGE_AVOCAT: <UserRound size={17} />,
+  INACTIVITE_DOSSIER: <Moon size={17} />,
+  AUTRE: <Bell size={17} />,
 };
 
 export function Alertes() {
@@ -70,7 +72,7 @@ export function Alertes() {
         </div>
         <div className="row" style={{ gap: 8 }}>
           <button className="btn btn-ghost btn-sm" onClick={() => setShowConfig((v) => !v)}>
-            {showConfig ? '✕ Fermer config' : '⚙ Configurer les règles'}
+            <Settings size={14} /> {showConfig ? 'Fermer la configuration' : 'Configurer les règles'}
           </button>
           <button className="btn btn-ghost btn-sm" onClick={resetAlertes}>
             Réinitialiser
@@ -131,7 +133,7 @@ export function Alertes() {
       </div>
 
       {liste.length === 0 ? (
-        <div className="empty">
+        <div className="empty all-clear">
           <div className="em-title">Aucune alerte</div>
           <div>Soit tout est sous contrôle, soit toutes les règles correspondantes sont désactivées.</div>
         </div>
@@ -178,16 +180,16 @@ export function Alertes() {
                   </div>
                   <div className="row" style={{ gap: 6 }}>
                     <button className="btn btn-ghost btn-sm" onClick={() => setNotifying(a)}>
-                      📧 Notifier
+                      <Mail size={14} /> Notifier
                     </button>
                     {!isRead && (
                       <button className="btn btn-ghost btn-sm" onClick={() => markAlerteAsRead(a.id)}>
-                        ✓ Marquer comme lue
+                        <Check size={14} /> Marquer comme lue
                       </button>
                     )}
                     <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
                             onClick={() => dismissAlerte(a.id)}>
-                      ✕ Écarter
+                      <X size={14} /> Écarter
                     </button>
                   </div>
                 </div>

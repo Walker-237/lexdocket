@@ -13,6 +13,8 @@
  *   - Juridiction        → /juridictions
  *   - Jurisprudence      → /jurisprudence
  */
+import { BookOpen, CalendarDays, FolderOpen, Gavel, Landmark, Scale, UserRound } from 'lucide-react';
+import type { ReactNode } from 'react';
 import {
   useEffect, useMemo, useRef, useState,
   type KeyboardEvent,
@@ -25,7 +27,7 @@ interface SearchHit {
   /** Catégorie d'entité pour le groupement visuel. */
   category: string;
   /** Pictogramme inline (emoji ou caractère). */
-  icon: string;
+  icon: ReactNode;
   /** Libellé principal (titre du résultat). */
   primary: string;
   /** Libellé secondaire (sous-titre — contexte ou méta). */
@@ -144,7 +146,7 @@ export function GlobalSearch() {
       .filter((x) => matchesAll(x.blob, qNorm))
       .slice(0, MAX_PER_CATEGORY)
       .map(({ item: d }) => ({
-        category: 'Dossiers', icon: '☷',
+        category: 'Dossiers', icon: <FolderOpen size={17} />,
         primary: `${d.reference} — ${d.intitule}`,
         secondary: `${d.juridiction} · ${formatMontantCourt(d.montantEnJeu, d.devise)}`,
         to: `/dossiers/${d.id}`,
@@ -155,7 +157,7 @@ export function GlobalSearch() {
       .filter((x) => matchesAll(x.blob, qNorm))
       .slice(0, MAX_PER_CATEGORY)
       .map(({ item: a }) => ({
-        category: 'Audiences', icon: '▤',
+        category: 'Audiences', icon: <CalendarDays size={17} />,
         primary: `${formatDate(a.date)} ${a.heure} — ${a.objet}`,
         secondary: `${dossierRefById.get(a.dossierId) ?? '—'} · ${a.juridiction}`,
         to: `/dossiers/${a.dossierId}`,
@@ -166,7 +168,7 @@ export function GlobalSearch() {
       .filter((x) => matchesAll(x.blob, qNorm))
       .slice(0, MAX_PER_CATEGORY)
       .map(({ item: d }) => ({
-        category: 'Délibérés', icon: '◆',
+        category: 'Délibérés', icon: <Gavel size={17} />,
         primary: `Délibéré du ${formatDate(d.dateDelibere)}`,
         secondary: `${dossierRefById.get(d.dossierId) ?? '—'}${
           d.dispositif ? ` · ${d.dispositif.slice(0, 60)}` : ''
@@ -179,7 +181,7 @@ export function GlobalSearch() {
       ...index.avocatsIdx
         .filter((x) => matchesAll(x.blob, qNorm))
         .map(({ item: a }) => ({
-          category: 'Avocats', icon: '⚖',
+          category: 'Avocats', icon: <Scale size={17} />,
           primary: `${a.prenom ? `${a.prenom} ` : ''}${a.nom}`,
           secondary: `${a.cabinet}${a.ville ? ` · ${a.ville}` : ''}`,
           to: '/intervenants',
@@ -187,7 +189,7 @@ export function GlobalSearch() {
       ...index.agentsIdx
         .filter((x) => matchesAll(x.blob, qNorm))
         .map(({ item: a }) => ({
-          category: 'Agents', icon: '▲',
+          category: 'Agents', icon: <UserRound size={17} />,
           primary: `${a.prenom ? `${a.prenom} ` : ''}${a.nom}`,
           secondary: `${a.poste}${a.direction ? ` · ${a.direction}` : ''}`,
           to: '/intervenants',
@@ -199,7 +201,7 @@ export function GlobalSearch() {
       .filter((x) => matchesAll(x.blob, qNorm))
       .slice(0, MAX_PER_CATEGORY)
       .map(({ item: j }) => ({
-        category: 'Juridictions', icon: '🏛',
+        category: 'Juridictions', icon: <Landmark size={17} />,
         primary: j.libelle,
         secondary: `${j.ville}${j.pays ? `, ${j.pays}` : ''}`,
         to: '/juridictions',
@@ -221,7 +223,7 @@ export function GlobalSearch() {
       .filter((x) => matchesAll(x.blob, qNorm))
       .slice(0, MAX_PER_CATEGORY)
       .map(({ item: j }) => ({
-        category: 'Jurisprudence', icon: '☰',
+        category: 'Jurisprudence', icon: <BookOpen size={17} />,
         primary: j.titre ? `${j.reference} — ${j.titre}` : j.reference,
         secondary: `${j.juridiction} · ${formatDate(j.date)}`,
         to: '/jurisprudence',

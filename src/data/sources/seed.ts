@@ -35,7 +35,7 @@ import {
   SEED_JURISPRUDENCE, SEED_UTILISATEURS,
 } from '../seed';
 
-const STORAGE_KEY = 'lex_data_v1';
+const STORAGE_KEY = 'lex_data_v2';
 const STORAGE_VERSION = 1;
 
 interface PersistedState {

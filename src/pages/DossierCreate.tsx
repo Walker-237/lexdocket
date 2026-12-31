@@ -1,3 +1,4 @@
+import { Paperclip, X } from 'lucide-react';
 import { useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -249,7 +250,7 @@ export function DossierCreate() {
                      onChange={onPickFiles} />
               <button type="button" className="btn btn-ghost"
                       onClick={() => fileInputRef.current?.click()}>
-                📎 Joindre des fichiers
+                <Paperclip size={15} /> Joindre des fichiers
               </button>
             </div>
           </div>
@@ -308,7 +309,7 @@ export function DossierCreate() {
                       <td className="text-right">
                         <button type="button" className="btn btn-ghost btn-sm"
                                 style={{ color: 'var(--red)' }}
-                                onClick={() => removePiece(p._key)}>✕</button>
+                                onClick={() => removePiece(p._key)}><X size={14} /></button>
                       </td>
                     </tr>
                   ))}

@@ -1,3 +1,4 @@
+import { FileSpreadsheet, FileText, Pencil, Trash2 } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { useStore } from '../data/store';
 import { useAuth } from '../auth';
@@ -157,12 +158,12 @@ export function Jurisprudence() {
                   onClick={() => exportPdf(
                     { titre: 'Jurisprudence interne', sousTitre: `${liste.length} décision(s)` },
                     rapportJurisprudenceInterne(liste),
-                  )}>📄 PDF</button>
+                  )}><FileText size={15} /> PDF</button>
           <button type="button" className="btn btn-ghost btn-sm"
                   onClick={() => exportExcel(
                     { titre: 'Jurisprudence interne', sousTitre: `${liste.length} décision(s)` },
                     rapportJurisprudenceInterne(liste),
-                  )}>📊 Excel</button>
+                  )}><FileSpreadsheet size={15} /> Excel</button>
           {canManage && (
             <button className="btn btn-primary" onClick={() => setCreating(true)}>
               + Ajouter une décision
@@ -222,9 +223,9 @@ export function Jurisprudence() {
                   <span className="pill gray">{LBL_NATURE[j.matiere]}</span>
                   {canManage && (
                     <>
-                      <button className="btn btn-ghost btn-sm" onClick={() => setEditing(j)}>Éditer</button>
-                      <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                              onClick={() => setDeleting(j)}>Supprimer</button>
+                      <button type="button" className="icon-btn" title="Éditer" aria-label="Éditer" onClick={() => setEditing(j)}><Pencil size={15} /></button>
+                      <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                              onClick={() => setDeleting(j)}><Trash2 size={15} /></button>
                     </>
                   )}
                 </div>

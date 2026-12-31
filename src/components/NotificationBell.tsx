@@ -8,6 +8,8 @@
  * Les alertes proviennent du même flux dérivé que la page Alertes (cf. store +
  * alertes-engine). Aucun état local de données ici : on lit/écrit via le store.
  */
+import { AlarmClock, Banknote, Bell, Check, CircleCheck, FolderOpen, Hourglass, Mail, Moon, Scale, UserRound, X } from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -17,15 +19,15 @@ import {
   listNotifications, markNotificationRead, type Notification,
 } from '../data/notifications';
 
-const ICON_BY_TYPE: Record<TypeAlerte, string> = {
-  RAPPEL_AUDIENCE: '⚖',
-  DELAI_RECOURS: '⏳',
-  DOSSIER_INCOMPLET: '📂',
-  FRAIS_A_PAYER: '💶',
-  DELIBERE_ATTENDU: '⏰',
-  CHARGE_AVOCAT: '👤',
-  INACTIVITE_DOSSIER: '🌙',
-  AUTRE: '🔔',
+const ICON_BY_TYPE: Record<TypeAlerte, ReactNode> = {
+  RAPPEL_AUDIENCE: <Scale size={17} />,
+  DELAI_RECOURS: <Hourglass size={17} />,
+  DOSSIER_INCOMPLET: <FolderOpen size={17} />,
+  FRAIS_A_PAYER: <Banknote size={17} />,
+  DELIBERE_ATTENDU: <AlarmClock size={17} />,
+  CHARGE_AVOCAT: <UserRound size={17} />,
+  INACTIVITE_DOSSIER: <Moon size={17} />,
+  AUTRE: <Bell size={17} />,
 };
 
 const SEVERITY_RANK: Record<Severity, number> = { high: 0, medium: 1, low: 2 };
@@ -109,7 +111,7 @@ export function NotificationBell() {
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
-        <span>🔔</span>
+        <Bell size={18} />
         {totalUnread > 0 && (
           <span className="badge">{totalUnread > 99 ? '99+' : totalUnread}</span>
         )}
@@ -131,7 +133,7 @@ export function NotificationBell() {
 
           {preview.length === 0 && unreadPersisted.length === 0 ? (
             <div className="notif-empty">
-              <div style={{ fontSize: 24 }}>✅</div>
+              <CircleCheck size={28} />
               <div className="fw-700" style={{ fontSize: 13 }}>Aucune notification en attente</div>
               <div className="muted" style={{ fontSize: 11 }}>Tout est sous contrôle.</div>
             </div>
@@ -147,7 +149,7 @@ export function NotificationBell() {
                       if (n.dossierId) navigate(`/dossiers/${n.dossierId}`);
                     }}
                   >
-                    <span className="notif-icon">{n.canal === 'EMAIL' ? '📧' : '🔔'}</span>
+                    <span className="notif-icon">{n.canal === 'EMAIL' ? <Mail size={17} /> : <Bell size={17} />}</span>
                     <span className="notif-body">
                       <span className="notif-title">{n.titre}</span>
                       <span className="notif-desc">{n.message}</span>
@@ -163,7 +165,7 @@ export function NotificationBell() {
                     <button
                       type="button" className="notif-act" title="Marquer comme lue"
                       onClick={() => markPersistedRead(n)}
-                    >✓</button>
+                    ><Check size={14} /></button>
                   </div>
                 </li>
               ))}
@@ -186,11 +188,11 @@ export function NotificationBell() {
                     <button
                       type="button" className="notif-act" title="Marquer comme lue"
                       onClick={() => markAlerteAsRead(a.id)}
-                    >✓</button>
+                    ><Check size={14} /></button>
                     <button
                       type="button" className="notif-act danger" title="Écarter"
                       onClick={() => dismissAlerte(a.id)}
-                    >✕</button>
+                    ><X size={14} /></button>
                   </div>
                 </li>
               ))}

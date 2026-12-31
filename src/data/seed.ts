@@ -193,6 +193,10 @@ export const SEED_AUDIENCES: Audience[] = [
   hearing('a-010', 'd-011', 33, '09:00', 'REFERE', 'PLANIFIEE', 'Référé — mainlevée de saisie'),
   hearing('a-011', 'd-001', -35, '09:00', 'MISE_EN_ETAT', 'TENUE', 'Échange des conclusions', { compteRendu: 'Renvoi pour plaidoiries.', issueAudience: 'RENVOYE' }),
   hearing('a-012', 'd-007', -8, '08:30', 'MISE_EN_ETAT', 'REPORTEE', 'Dépôt du mémoire', { dateRenvoi: day(18) }),
+  hearing('a-013', 'd-006', 2, '10:30', 'MISE_EN_ETAT', 'PLANIFIEE', 'Dépôt du rapport d\'expertise'),
+  hearing('a-014', 'd-007', 5, '09:00', 'REFERE', 'PLANIFIEE', 'Référé provision'),
+  hearing('a-015', 'd-009', 6, '14:30', 'CONCILIATION', 'PLANIFIEE', 'Conciliation sur les rappels de salaires'),
+  hearing('a-016', 'd-010', 9, '11:30', 'PLAIDOIRIE', 'PLANIFIEE', 'Plaidoiries complémentaires'),
 ];
 
 export const SEED_DELIBERES: Delibere[] = [

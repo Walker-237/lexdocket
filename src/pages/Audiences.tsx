@@ -1,3 +1,4 @@
+import { FileSpreadsheet, FileText, Pencil, Trash2, Upload } from 'lucide-react';
 import { useMemo, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -214,16 +215,16 @@ export function Audiences() {
                   onClick={() => exportPdf(
                     { titre: 'Audiences', sousTitre: `${sorted.length} audience(s)` },
                     exportAudiences(sorted, dossiers),
-                  )}>📄 PDF</button>
+                  )}><FileText size={15} /> PDF</button>
           <button type="button" className="btn btn-ghost btn-sm"
                   onClick={() => exportExcel(
                     { titre: 'Audiences', sousTitre: `${sorted.length} audience(s)` },
                     exportAudiences(sorted, dossiers),
-                  )}>📊 Excel</button>
+                  )}><FileSpreadsheet size={15} /> Excel</button>
           {canManage && (
             <>
               <button type="button" className="btn btn-ghost btn-sm"
-                      onClick={() => setImporting(true)}>📥 Importer</button>
+                      onClick={() => setImporting(true)}><Upload size={15} /> Importer</button>
               <button className="btn btn-primary" onClick={() => setCreating(true)}>
                 + Planifier une audience
               </button>
@@ -280,9 +281,9 @@ export function Audiences() {
                 <td><span className="pill">{LBL_STATUT_AUDIENCE[a.statut]}</span></td>
                 {canManage && (
                   <td className="text-right">
-                    <button className="btn btn-ghost btn-sm" onClick={() => setEditing(a)}>Éditer</button>
-                    <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                            onClick={() => setDeleting(a)}>Supprimer</button>
+                    <button type="button" className="icon-btn" title="Éditer" aria-label="Éditer" onClick={() => setEditing(a)}><Pencil size={15} /></button>
+                    <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                            onClick={() => setDeleting(a)}><Trash2 size={15} /></button>
                   </td>
                 )}
               </tr>

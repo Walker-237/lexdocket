@@ -8,6 +8,7 @@
  * Le parent fournit son propre `parseRow` (via le schéma) ; ce composant ne
  * connaît aucun champ métier — il se contente d'orchestrer.
  */
+import { Download, FolderOpen } from 'lucide-react';
 import { useMemo, useRef, useState, type ChangeEvent } from 'react';
 import { Modal } from './Modal';
 import { downloadTemplate, parseFile } from '../lib/import';
@@ -133,7 +134,7 @@ export function ImportDialog<T>({
                       sheetName: schema.entityLabel,
                       columns: schema.columns,
                     })}>
-              📥 Télécharger le modèle (.xlsx)
+              <Download size={15} /> Télécharger le modèle (.xlsx)
             </button>
           </div>
           <div style={{ flex: 1 }}>
@@ -152,7 +153,7 @@ export function ImportDialog<T>({
             />
             <button type="button" className="btn btn-ghost btn-sm"
                     onClick={() => fileInputRef.current?.click()} disabled={parsing}>
-              📂 {parsing ? 'Analyse…' : (filename ? 'Changer de fichier' : 'Choisir un fichier')}
+              <FolderOpen size={15} /> {parsing ? 'Analyse…' : (filename ? 'Changer de fichier' : 'Choisir un fichier')}
             </button>
             {filename && (
               <div className="muted" style={{ fontSize: 11, marginTop: 6 }}>

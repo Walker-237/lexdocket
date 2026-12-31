@@ -1,3 +1,4 @@
+import { Pencil, Power, Trash2 } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useStore } from '../data/store';
 import { formatDate, LBL_ROLE, LBL_SOURCE_AUTH } from '../labels';
@@ -142,12 +143,10 @@ export function Utilisateurs() {
                   {u.isActive ? <span className="pill green">Actif</span> : <span className="pill gray">Inactif</span>}
                 </td>
                 <td className="text-right">
-                  <button className="btn btn-ghost btn-sm" onClick={() => setEditing(u)}>Éditer</button>
-                  <button className="btn btn-ghost btn-sm" onClick={() => toggleUtilisateurActive(u.id)}>
-                    {u.isActive ? 'Désactiver' : 'Activer'}
-                  </button>
-                  <button className="btn btn-ghost btn-sm" style={{ color: 'var(--red)' }}
-                          onClick={() => setDeleting(u)}>Supprimer</button>
+                  <button type="button" className="icon-btn" title="Éditer" aria-label="Éditer" onClick={() => setEditing(u)}><Pencil size={15} /></button>
+                  <button type="button" className="icon-btn" title={u.isActive ? 'Désactiver' : 'Activer'} aria-label={u.isActive ? 'Désactiver' : 'Activer'} onClick={() => toggleUtilisateurActive(u.id)}><Power size={15} /></button>
+                  <button type="button" className="icon-btn danger" title="Supprimer" aria-label="Supprimer"
+                          onClick={() => setDeleting(u)}><Trash2 size={15} /></button>
                 </td>
               </tr>
             ))}

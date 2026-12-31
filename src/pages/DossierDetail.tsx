@@ -1,3 +1,4 @@
+import { Mail } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useStore } from '../data/store';
@@ -172,7 +173,7 @@ export function DossierDetail() {
             Risque {LBL_RISQUE[d.risque]}
           </span>
           <button className="btn btn-ghost btn-sm" onClick={() => setNotify({ kind: 'dossier' })}>
-            📧 Notifier l'échéance
+            <Mail size={14} /> Notifier l'échéance
           </button>
           {can('modifierDossier') && (
             <button className="btn btn-ghost btn-sm" onClick={() => setEditing(true)}>Éditer</button>
@@ -255,7 +256,7 @@ export function DossierDetail() {
                       <span style={{ fontSize: 11, color: 'var(--gray-500)' }}>{a.objet}</span><br />
                       <button className="btn btn-ghost btn-sm" style={{ marginTop: 4 }}
                               onClick={() => setNotify({ kind: 'audience', audience: a })}>
-                        📧 Notifier
+                        <Mail size={14} /> Notifier
                       </button>
                     </span>
                   </div>
@@ -280,7 +281,7 @@ export function DossierDetail() {
                       {de.resultat ? <span className="pill green">{LBL_RESULTAT_DELIBERE[de.resultat]}</span> : '—'}<br />
                       <button className="btn btn-ghost btn-sm" style={{ marginTop: 4 }}
                               onClick={() => setNotify({ kind: 'delibere', delibere: de })}>
-                        📧 Notifier
+                        <Mail size={14} /> Notifier
                       </button>
                     </span>
                   </div>

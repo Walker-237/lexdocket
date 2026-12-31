@@ -1,3 +1,4 @@
+import { Lock } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useStore } from '../data/store';
 import { LBL_AUDIT_ACTION } from '../labels';
@@ -40,7 +41,7 @@ export function Audit() {
           <div className="page-title">
             Journal d'audit{' '}
             <span className="pill black" style={{ marginLeft: 8, verticalAlign: 'middle' }}>
-              🔒 Table verrouillée
+              <Lock size={12} /> Table verrouillée
             </span>
           </div>
           <div className="page-subtitle">
